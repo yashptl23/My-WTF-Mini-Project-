@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FoodieHub - Food Ordering Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Apply saved theme before page paints (no flash)
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem("theme"); } catch (e) {}
+            var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#top" class="logo">🍴 FoodieHub</a>
+        <div class="nav-links">
+            <a href="#menu">Menu</a>
+            <a href="#checkout">Order</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Switch between dark and light mode" title="Switch theme">🌙</button>
+            <a href="#checkout" class="cart-btn">🛒 Cart <span id="cartCount">0</span></a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="top">
+        <div class="hero-text">
+            <h1>Hot, fresh food at your door</h1>
+            <p>Welcome to our Food Ordering Website. Pick your favourite dishes, add your details and your order is on its way.</p>
+            <a href="#menu" class="btn">Order now</a>
+        </div>
+        <div class="hero-img">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900" alt="Delicious food spread">
+        </div>
+    </header>
+
+    <!-- INFO STRIP -->
+    <section class="strip">
+        <div><span>🚴</span> Delivery in 30 minutes</div>
+        <div><span>🥗</span> Fresh ingredients daily</div>
+        <div><span>💳</span> Cash, UPI or card</div>
+        <div><span>🎁</span> Free delivery above ₹200</div>
+    </section>
+
+    <!-- MENU -->
+    <h2 class="heading" id="menu">Our Food Menu</h2>
+
+    <div class="filters">
+        <button class="filter active" onclick="filterMenu('all', this)">All</button>
+        <button class="filter" onclick="filterMenu('fast', this)">Fast Food</button>
+        <button class="filter" onclick="filterMenu('drinks', this)">Drinks</button>
+        <button class="filter" onclick="filterMenu('dessert', this)">Desserts</button>
+    </div>
+
+    <div class="menu">
+
+        <div class="food" data-cat="fast">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+                <span class="tag">Bestseller</span>
+            </div>
+            <div class="food-body">
+                <h3>Burger</h3>
+                <p class="desc">Juicy patty, cheese and fresh veggies.</p>
+                <div class="food-bottom">
+                    <p class="price">₹100</p>
+                    <button onclick="addToCart('Burger',100)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food" data-cat="fast">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
+                <span class="tag">Hot</span>
+            </div>
+            <div class="food-body">
+                <h3>Pizza</h3>
+                <p class="desc">Cheese burst pizza with tasty toppings.</p>
+                <div class="food-bottom">
+                    <p class="price">₹150</p>
+                    <button onclick="addToCart('Pizza',150)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food" data-cat="fast">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="French Fries">
+            </div>
+            <div class="food-body">
+                <h3>French Fries</h3>
+                <p class="desc">Crispy golden fries with masala.</p>
+                <div class="food-bottom">
+                    <p class="price">₹70</p>
+                    <button onclick="addToCart('French Fries',70)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food" data-cat="fast">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500" alt="Pasta">
+                <span class="tag">New</span>
+            </div>
+            <div class="food-body">
+                <h3>Pasta</h3>
+                <p class="desc">Creamy white sauce pasta with herbs.</p>
+                <div class="food-bottom">
+                    <p class="price">₹120</p>
+                    <button onclick="addToCart('Pasta',120)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food" data-cat="fast">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500" alt="Sandwich">
+            </div>
+            <div class="food-body">
+                <h3>Sandwich</h3>
+                <p class="desc">Grilled sandwich with cheese and veggies.</p>
+                <div class="food-bottom">
+                    <p class="price">₹80</p>
+                    <button onclick="addToCart('Sandwich',80)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food" data-cat="drinks">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500" alt="Cold Drink">
+            </div>
+            <div class="food-body">
+                <h3>Cold Drink</h3>
+                <p class="desc">Chilled and refreshing soft drink.</p>
+                <div class="food-bottom">
+                    <p class="price">₹40</p>
+                    <button onclick="addToCart('Cold Drink',40)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food" data-cat="dessert">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" alt="Ice Cream">
+                <span class="tag">Sweet</span>
+            </div>
+            <div class="food-body">
+                <h3>Ice Cream</h3>
+                <p class="desc">Creamy vanilla and chocolate scoops.</p>
+                <div class="food-bottom">
+                    <p class="price">₹60</p>
+                    <button onclick="addToCart('Ice Cream',60)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food" data-cat="dessert">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Chocolate Cake">
+            </div>
+            <div class="food-body">
+                <h3>Chocolate Cake</h3>
+                <p class="desc">Soft, rich chocolate cake slice.</p>
+                <div class="food-bottom">
+                    <p class="price">₹90</p>
+                    <button onclick="addToCart('Chocolate Cake',90)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHECKOUT: CUSTOMER FORM + CART -->
+    <h2 class="heading" id="checkout">Your Order</h2>
+
+    <div class="checkout">
+
+        <!-- Customer details form -->
+        <form class="card" id="customerForm" onsubmit="return false" novalidate>
+            <h2>Customer Details</h2>
+
+            <label for="cName">Full name</label>
+            <input type="text" id="cName" placeholder="e.g. Yash Patel">
+
+            <div class="row">
+                <div>
+                    <label for="cPhone">Mobile number</label>
+                    <input type="tel" id="cPhone" maxlength="10" placeholder="10 digit number">
+                </div>
+                <div>
+                    <label for="cEmail">Email</label>
+                    <input type="email" id="cEmail" placeholder="you@example.com">
+                </div>
+            </div>
+
+            <label for="cAddress">Delivery address</label>
+            <textarea id="cAddress" rows="3" placeholder="House no, street, area, city"></textarea>
+
+            <label for="cPayment">Payment method</label>
+            <select id="cPayment">
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Debit / Credit Card</option>
+            </select>
+
+            <label for="cNote">Note for the restaurant (optional)</label>
+            <input type="text" id="cNote" placeholder="e.g. Less spicy, extra cheese">
+        </form>
+
+        <!-- Cart -->
+        <div class="cart card">
+            <h2>My Cart</h2>
+
+            <div id="items">No items added.</div>
+
+            <div class="bill">
+                <p>Subtotal <span>₹<span id="subtotal">0</span></span></p>
+                <p>Delivery <span id="delivery">₹0</span></p>
+                <h3>Total <span>₹<span id="total">0</span></span></h3>
+            </div>
+
+            <button class="place" onclick="placeOrder()">Place Order</button>
+
+            <p id="message"></p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <h3>🍴 FoodieHub</h3>
+        <p>Open daily 10:00 AM to 11:00 PM</p>
+        <p>Call us: 6355837959</p>
+        <p class="copy">© 2026 FoodieHub.</p>
+    </footer>
+
+    <!-- ORDER CONFIRMATION POPUP -->
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <div class="tick">✓</div>
+            <h2>Order placed!</h2>
+            <p>Thank you, <b id="mName"></b>. Your food is being prepared.</p>
+            <div class="summary">
+                <p><span>Order ID</span> <b id="mId"></b></p>
+                <p><span>Items</span> <b id="mItems"></b></p>
+                <p><span>Total</span> <b id="mTotal"></b></p>
+                <p><span>Payment</span> <b id="mPay"></b></p>
+                <p><span>Deliver to</span> <b id="mAddr"></b></p>
+            </div>
+            <button class="btn" onclick="closeModal()">Done</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
